@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>QG do Papai - Seleção de Perfil</title>
+  
+  <!-- Estilos Mãe separados de Brawl Stars -->
+  <link rel="stylesheet" href="style.css?v=2.2">
+  
+  <!-- CSS Auxiliar Tailwind (CDN) para facilitar flexibilidade de layout responsivo rápido -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            brawl: ['"Lilita One"', 'cursive', 'sans-serif'],
+            sansAlt: ['"Outfit"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="brawl-stripe-bg no-scroll-body screen-respiro-container flex flex-col justify-between select-none gap-3.5">
+
+  <!-- Efeitos Sonoros Reais sem barra inicial -->
+  <audio id="audio-click" src="sons/menu_click_01.ogg" preload="auto"></audio>
+  <audio id="audio-login" src="sons/load_login.ogg" preload="auto"></audio>
+
+  <!-- TOPO: Cabeçalho com espaço planejado e reservado para logo-qg.png -->
+  <header class="py-2.5 px-4 bg-black/65 border-4 border-black rounded-2xl z-10 flex-shrink-0 shadow-[4px_4px_0_#000]">
+    <div class="max-w-6xl mx-auto flex flex-row items-center justify-between gap-2">
+      
+      <div class="flex items-center">
+        <!-- Logo Horizontal QG do Papai -->
+        <img src="imagens/ui/logo_hori.png" alt="QG do Papai" class="lobby-logo-enlarged select-none pointer-events-none filter drop-shadow-[0_2px_0_#000]" onerror="this.src='https://placehold.co/240x50/1e052c/ffffff?text=QG+DO+PAPAI&font=Lilita+One';">
+      </div>
+
+      <!-- Placa de Atividades -->
+      <div class="bg-amber-500 text-black px-3.5 py-1 rounded-full border-4 border-black font-brawl uppercase text-[10px] md:text-xs shadow-[2px_2px_0_#000] tracking-wide flex-shrink-0">
+        Lobby Principal 👑
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CENTRO: Seleção de Brawlers / Perfis (4 grandes Cards no estilo Brawl Stars) -->
+  <main class="max-w-4xl w-full mx-auto px-4 py-2 md:py-4 flex-grow flex flex-col justify-between overflow-hidden min-h-0">
+    
+    <div class="text-center flex-shrink-0 my-1">
+      <span class="bg-black/80 text-[#FFE800] uppercase font-brawl text-[8px] md:text-[10px] px-3 py-0.5 border border-black rounded-full tracking-widest inline-block shadow-[1px_1px_0_#000]">
+        Selecione o Brawler Requerido
+      </span>
+      <h2 class="text-lg md:text-2xl lg:text-3xl font-brawl tracking-tight uppercase text-white mt-1 drop-shadow-[0_2px_0_#000] brawl-text-stroke-sm md:brawl-text-stroke">
+        Quem Está Operando o QG Hoje?
+      </h2>
+    </div>
+
+    <!-- Grid dos Perfis: Fixo em 2 colunas e 2 linhas em qualquer tamanho de tela -->
+    <div class="grid grid-cols-2 grid-rows-2 gap-2.5 md:gap-4 flex-grow w-full max-h-[55vh] min-h-0 my-auto items-stretch justify-items-stretch">
+      
+      <!-- Card 1: PAPAI -->
+      <div onclick="selectProfile('papai')" class="group brawl-card bg-gradient-to-b from-amber-600 via-yellow-500 to-amber-700 p-0.5 md:p-1 text-center flex flex-col justify-between cursor-pointer h-full min-h-0 relative select-none">
+        <div class="p-1 md:p-3 flex items-center justify-center flex-grow min-h-0">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-white/15 rounded-full mx-auto flex items-center justify-center border-2 md:border-4 border-white/10 group-hover:scale-105 transition-all shadow-inner overflow-hidden relative">
+            <img id="avatar-papai" src="imagens/perfil/bull_portrait.png" alt="Papai" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/100/f59e0b/ffffff?text=Papai';">
+            <span class="text-xl md:text-4xl absolute opacity-30 select-none pointer-events-none">🔥</span>
+          </div>
+        </div>
+        <div class="bg-black/45 p-1 md:p-2.5 border-t border-black/30 rounded-b-[16px] flex flex-col gap-0.5 flex-shrink-0 justify-center">
+          <span class="font-brawl text-xs sm:text-sm md:text-lg tracking-wide uppercase text-white drop-shadow-[0_1.5px_0_#000] group-hover:text-yellow-300 truncate">
+            PAPAI
+          </span>
+          <span class="text-[8px] md:text-[9px] bg-red-600/80 border border-black/30 text-white px-1 py-px rounded-full font-brawl tracking-wider uppercase mx-auto inline-block truncate max-w-[85%]">
+            👑 Dono do QG
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 2: MIGUEL -->
+      <div onclick="selectProfile('miguel')" class="group brawl-card bg-gradient-to-b from-blue-600 via-cyan-500 to-blue-800 p-0.5 md:p-1 text-center flex flex-col justify-between cursor-pointer h-full min-h-0 relative select-none">
+        <div class="p-1 md:p-3 flex items-center justify-center flex-grow min-h-0">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-white/15 rounded-full mx-auto flex items-center justify-center border-2 md:border-4 border-white/10 group-hover:scale-105 transition-all shadow-inner overflow-hidden relative">
+            <img id="avatar-miguel" src="imagens/perfil/fang_portrait.png" alt="Miguel" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/100/3b82f6/ffffff?text=Miguel';">
+            <span class="text-xl md:text-4xl absolute opacity-30 select-none pointer-events-none">🦈</span>
+          </div>
+        </div>
+        <div class="bg-black/45 p-1 md:p-2.5 border-t border-black/30 rounded-b-[16px] flex flex-col gap-0.5 flex-shrink-0 justify-center">
+          <span class="font-brawl text-xs sm:text-sm md:text-lg tracking-wide uppercase text-white drop-shadow-[0_1.5px_0_#000] group-hover:text-yellow-300 truncate">
+            MIGUEL
+          </span>
+          <span class="text-[8px] md:text-[9px] bg-blue-600/80 border border-black/30 text-white px-1 py-px rounded-full font-brawl tracking-wider uppercase mx-auto inline-block truncate max-w-[85%]">
+            ⚡ Guerreiro Lenda
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 3: SOPHIA -->
+      <div onclick="selectProfile('sophia')" class="group brawl-card bg-gradient-to-b from-pink-600 via-fuchsia-400 to-purple-800 p-0.5 md:p-1 text-center flex flex-col justify-between cursor-pointer h-full min-h-0 relative select-none">
+        <div class="p-1 md:p-3 flex items-center justify-center flex-grow min-h-0">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-white/15 rounded-full mx-auto flex items-center justify-center border-2 md:border-4 border-white/10 group-hover:scale-105 transition-all shadow-inner overflow-hidden relative">
+            <img id="avatar-sophia" src="imagens/perfil/penny_portrait.png" alt="Sophia" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/100/ec4899/ffffff?text=Sophia';">
+            <span class="text-xl md:text-4xl absolute opacity-30 select-none pointer-events-none">🌸</span>
+          </div>
+        </div>
+        <div class="bg-black/45 p-1 md:p-2.5 border-t border-black/30 rounded-b-[16px] flex flex-col gap-0.5 flex-shrink-0 justify-center">
+          <span class="font-brawl text-xs sm:text-sm md:text-lg tracking-wide uppercase text-white drop-shadow-[0_1.5px_0_#000] group-hover:text-yellow-300 truncate">
+            SOPHIA
+          </span>
+          <span class="text-[8px] md:text-[9px] bg-pink-600/80 border border-black/30 text-white px-1 py-px rounded-full font-brawl tracking-wider uppercase mx-auto inline-block truncate max-w-[85%]">
+            🦄 Princesa Uni
+          </span>
+        </div>
+      </div>
+
+      <!-- Card 4: CONVIDADO -->
+      <div class="group brawl-card bg-gradient-to-b from-slate-600 via-emerald-400 to-slate-800 p-0.5 md:p-1 text-center flex flex-col justify-between h-full min-h-0 relative select-none" style="pointer-events: none; opacity: 0.7;">
+        <div class="p-1 md:p-3 flex items-center justify-center flex-grow min-h-0">
+          <div class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 bg-white/15 rounded-full mx-auto flex items-center justify-center border-2 md:border-4 border-white/10 shadow-inner overflow-hidden relative">
+            <span class="text-xl md:text-4xl absolute opacity-30 select-none pointer-events-none">👾</span>
+          </div>
+        </div>
+        <div class="bg-black/45 p-1 md:p-2.5 border-t border-black/30 rounded-b-[16px] flex flex-col gap-0.5 flex-shrink-0 justify-center">
+          <span class="font-brawl text-xs sm:text-sm md:text-lg tracking-wide uppercase text-white drop-shadow-[0_1.5px_0_#000] truncate">
+            CONVIDADO
+          </span>
+          <span class="text-[8px] md:text-[9px] bg-slate-600/80 border border-black/30 text-white px-1 py-px rounded-full font-brawl tracking-wider uppercase mx-auto inline-block truncate max-w-[85%]">
+            🎮 Aliado Rep
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- MODAL DE DIGITAÇÃO DE SENHA (PIN TECLADO) PARA AS CRIANÇAS -->
+  <div id="pin-modal" class="fixed inset-0 bg-black/85 flex items-center justify-center hidden z-50 p-4">
+    <div class="brawl-card max-w-sm w-full bg-[#1e1e2d] border-4 border-black p-6 relative">
+      <button onclick="closePinModal()" class="absolute -top-3 -right-3 w-8 h-8 bg-red-600 border-4 border-black rounded-full flex items-center justify-center font-bold text-white shadow-[2px_2px_0_#000] hover:bg-red-500 font-brawl">×</button>
+      
+      <div class="text-center mb-4">
+        <div id="pin-avatar-area" class="w-16 h-16 bg-slate-800 rounded-2xl mx-auto flex items-center justify-center border-4 border-black shadow-[3px_3px_0_#000] mb-3 text-3xl">
+          🦈
+        </div>
+        <h3 id="pin-title" class="text-2xl font-brawl text-white uppercase drop-shadow-[0_2px_0_#000]">
+          Entrada Restrita
+        </h3>
+        <p class="text-xs text-slate-300 mt-1">
+          Digite o PIN familiar de 6 dígitos para destravar o seu painel do QG.
+        </p>
+      </div>
+
+      <!-- Display do PIN -->
+      <div id="pin-box" class="w-full py-3.5 bg-black rounded-xl border-4 border-black text-center mb-5">
+        <input type="password" id="pin-display" readonly placeholder="------" class="bg-transparent text-center font-brawl text-2xl text-yellow-300 tracking-[0.5em] w-full focus:outline-none placeholder:text-slate-800">
+        <p id="pin-error-text" class="text-[10px] text-slate-500 font-mono mt-1">Insira os 6 dígitos</p>
+      </div>
+
+      <!-- Teclado Numérico Brawl Stars -->
+      <div class="brawl-pin-grid mb-4">
+        <button onclick="pressNum('1')" class="brawl-pin-btn">1</button>
+        <button onclick="pressNum('2')" class="brawl-pin-btn">2</button>
+        <button onclick="pressNum('3')" class="brawl-pin-btn">3</button>
+        <button onclick="pressNum('4')" class="brawl-pin-btn">4</button>
+        <button onclick="pressNum('5')" class="brawl-pin-btn">5</button>
+        <button onclick="pressNum('6')" class="brawl-pin-btn">6</button>
+        <button onclick="pressNum('7')" class="brawl-pin-btn">7</button>
+        <button onclick="pressNum('8')" class="brawl-pin-btn">8</button>
+        <button onclick="pressNum('9')" class="brawl-pin-btn">9</button>
+        <button onclick="clearPin()" class="brawl-pin-btn bg-red-700 text-xs font-brawl">LIMPAR</button>
+        <button onclick="pressNum('0')" class="brawl-pin-btn">0</button>
+        <button onclick="confirmPin()" class="brawl-pin-btn bg-green-500 font-brawl text-lg">🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TELA DE CARREGAMENTO OFICIAL DO BRAWL STARS -->
+  <div id="loading-overlay" class="fixed inset-0 bg-[#0c0d14] hidden z-50 flex flex-col justify-between p-8 brawl-stripe-bg">
+    <div class="flex-grow flex flex-col items-center justify-center">
+      <div class="w-24 h-24 bg-yellow-400 rounded-3xl border-8 border-black flex items-center justify-center shadow-[0_10px_0_rgba(0,0,0,0.5)] animate-bounce rotate-[8deg] mb-8">
+        <span class="text-5xl filter drop-shadow-[2px_4px_0_rgba(0,0,0,0.3)]">⭐</span>
+      </div>
+      <h2 class="text-3xl md:text-4xl font-brawl text-yellow-400 uppercase tracking-widest text-center drop-shadow-[0_5px_0_#000] brawl-text-stroke mb-2">
+        CONECTANDO AO QG...
+      </h2>
+      <p class="text-xs text-slate-300 tracking-wider font-mono select-none" id="loading-percent-text">
+        Preparando Brawlers... 0%
+      </p>
+    </div>
+
+    <div class="max-w-2xl w-full mx-auto mb-12">
+      <div class="w-full h-8 bg-black rounded-full border-4 border-black overflow-hidden relative p-1">
+        <div id="loading-progress-bar" class="h-full rounded-full bg-gradient-to-r from-yellow-400 via-orange-500 to-yellow-300 border-2 border-yellow-200 transition-all duration-100 flex items-center justify-end pr-2.5" style="width: 0%">
+          <span class="text-[10px] font-brawl text-black pr-1 font-bold">START</span>
+        </div>
+      </div>
+      <div class="text-[10px] text-slate-500 text-center uppercase tracking-wide font-mono mt-2">
+        DICA DO CLÃ: Obedeça o Papai para ganhar gemas grátis na rodada! 👑
+      </div>
+    </div>
+  </div>
+
+  <!-- MONITOR DE STATUS NO PLACAR -->
+  <footer class="bg-slate-900 border-4 border-black rounded-2xl py-2 px-3 md:py-3 md:px-5 flex-shrink-0 shadow-[4px_4px_0_#000]">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5 mb-2">
+      
+      <div class="hidden md:flex items-center gap-2">
+        <div class="w-8 h-8 bg-yellow-400 border-2 border-black rounded flex items-center justify-center font-bold text-lg rotate-[-2deg] shadow-[1px_1px_0_#000]">
+          🏆
+        </div>
+        <div>
+          <h3 class="text-xs font-brawl text-yellow-400 uppercase drop-shadow-[0_1px_0_#000]">
+            Monitoramento
+          </h3>
+          <p class="text-[9px] text-slate-400 font-sansAlt">
+            Sincronizado com persistência local e chat!
+          </p>
+        </div>
+      </div>
+
+      <!-- Placar -->
+      <div class="grid grid-cols-4 gap-1.5 md:gap-3 w-full md:w-auto">
+        <div class="bg-slate-950 border border-black p-1 md:p-2 rounded-lg flex items-center justify-center gap-1.5 min-w-0">
+          <span class="text-sm md:text-lg">🔥</span>
+          <div class="text-left min-w-0 truncate">
+            <span class="font-brawl text-[8px] md:text-xs block text-yellow-400 uppercase truncate">Papai</span>
+            <span class="text-[7px] md:text-[9px] font-mono text-green-400 block truncate">● ATIVO</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 border border-black p-1 md:p-2 rounded-lg flex items-center justify-center gap-1.5 min-w-0">
+          <span class="text-sm md:text-lg">🦈</span>
+          <div class="text-left min-w-0 truncate">
+            <span class="font-brawl text-[8px] md:text-xs block text-blue-400 uppercase truncate">Miguel</span>
+            <span class="text-[7px] md:text-[9px] font-mono text-green-400 block truncate" id="status-mi">● ATIVO</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 border border-black p-1 md:p-2 rounded-lg flex items-center justify-center gap-1.5 min-w-0">
+          <span class="text-sm md:text-lg">🌸</span>
+          <div class="text-left min-w-0 truncate">
+            <span class="font-brawl text-[8px] md:text-xs block text-pink-400 uppercase truncate">Sophia</span>
+            <span class="text-[7px] md:text-[9px] font-mono text-green-400 block truncate" id="status-so">● ATIVO</span>
+          </div>
+        </div>
+
+        <div class="bg-slate-950 border border-black p-1 md:p-2 rounded-lg flex items-center justify-center gap-1.5 min-w-0 opacity-55">
+          <span class="text-sm md:text-lg">👾</span>
+          <div class="text-left min-w-0 truncate">
+            <span class="font-brawl text-[8px] md:text-xs block text-slate-400 uppercase truncate">Visita</span>
+            <span class="text-[7px] md:text-[9px] font-mono text-amber-500 block truncate">○ OFF</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Rodapé Logo Vertical e Versão -->
+    <div class="border-t border-slate-800/65 pt-2 flex items-center justify-between gap-2 flex-shrink-0">
+      <img src="imagens/ui/logo_vert.png" alt="QG do Papai" class="h-6 md:h-10 object-contain select-none pointer-events-none" onerror="this.onerror=null; this.src='https://placehold.co/100x30/1e052c/ffffff?text=QG+DO+PAPAI&font=Lilita+One';">
+      <div class="text-[8px] md:text-xs text-white/40 font-sansAlt font-semibold tracking-wider text-right">
+        ⚡ QG DO PAPAI • Brawl Stars Theme © 2026 • Versão: 3.0
+      </div>
+    </div>
+  </footer>
+
+  <!-- SISTEMA DE COMPORTAMENTO EM JAVASCRIPT -->
+  <script>
+    let activeTarget = '';
+    let typedPin = '';
+    
+    // Sons utilitários
+    const clickSound = document.getElementById('audio-click');
+    const loginSound = document.getElementById('audio-login');
+
+    const passcodes = {
+      miguel: '123456',
+      sophia: '654321'
+    };
+
+    function playClick() {
+      try {
+        if (clickSound) {
+          clickSound.currentTime = 0;
+          clickSound.play().catch(function(err) {
+            console.log("Clique sonora blocked:", err);
+          });
+        }
+      } catch (e) {
+        console.warn("Falha de som ao clicar:", e);
+      }
+    }
+
+    function selectProfile(profileId) {
+      playClick();
+      
+      // Papai ignora qualquer validação de senha temporária e vai direto para a tela do Papai
+      if (profileId === 'papai') {
+        startLoginSimulation('papai.html');
+        return;
+      }
+      
+      // Desativação Temporária de Senhas para acesso ágil - demais perfis
+      startLoginSimulation(profileId + '.html');
+    }
+
+    function closePinModal() {
+      playClick();
+      document.getElementById('pin-modal').classList.add('hidden');
+    }
+
+    function pressNum(num) {
+      playClick();
+      if (typedPin.length < 6) {
+        typedPin += num;
+        document.getElementById('pin-display').value = typedPin;
+      }
+    }
+
+    function clearPin() {
+      playClick();
+      typedPin = '';
+      document.getElementById('pin-display').value = '';
+    }
+
+    function confirmPin() {
+      const pinError = document.getElementById('pin-error-text');
+      
+      if (typedPin === passcodes[activeTarget]) {
+        // Desbloqueia! Toca áudio clássico e fecha o modal
+        document.getElementById('pin-modal').classList.add('hidden');
+        startLoginSimulation(activeTarget + '.html');
+      } else {
+        // Faz barulho de clique e limpa com cor vermelha
+        playClick();
+        pinError.innerText = "PIN INCORRETO! TENTE DE NOVO";
+        pinError.className = "text-xs text-red-500 font-bold font-brawl mt-1 animate-bounce";
+        typedPin = '';
+        document.getElementById('pin-display').value = '';
+      }
+    }
+
+    function startLoginSimulation(destinationUrl) {
+      // Dispara efeito de carregamento antes de navegar
+      try {
+        if (loginSound) {
+          loginSound.currentTime = 0;
+          loginSound.play().catch(function(err) {
+            console.log("Play login sound auto-blocked:", err);
+          });
+        }
+      } catch (e) {
+        console.warn("Falha de som ao iniciar login:", e);
+      }
+
+      const overlay = document.getElementById('loading-overlay');
+      const progressBar = document.getElementById('loading-progress-bar');
+      const progressText = document.getElementById('loading-percent-text');
+      
+      overlay.classList.remove('hidden');
+      
+      let percent = 0;
+      const interval = setInterval(function() {
+        percent += Math.floor(Math.random() * 15) + 12;
+        if (percent >= 100) {
+          percent = 100;
+          clearInterval(interval);
+          setTimeout(function() {
+            window.location.href = destinationUrl;
+          }, 500);
+        }
+        progressBar.style.width = percent + '%';
+        progressText.innerText = "Entrando na Arena Familiar... " + percent + "%";
+      }, 150);
+    }
+
+    // Sistema para carregar os avatares dinamicamente caso salvos localmente
+    function loadDynamicAvatars() {
+      const brawlers = ['papai', 'miguel', 'sophia', 'convidado'];
+      brawlers.forEach(profileId => {
+        const cached = localStorage.getItem('qg_' + profileId + '_profile');
+        if (cached) {
+          try {
+            const data = JSON.parse(cached);
+            if (data && data.avatar) {
+              const imgEl = document.getElementById('avatar-' + profileId);
+              if (imgEl) {
+                let srcPath = data.avatar;
+                if (!srcPath.includes('/') && !srcPath.startsWith('imagens/')) {
+                  srcPath = 'imagens/perfil/' + srcPath;
+                }
+                imgEl.src = srcPath;
+              }
+            }
+          } catch (e) {
+            console.error('Erro ao ler perfil do ' + profileId, e);
+          }
+        }
+      });
+    }
+
+    // Registra na carga do DOM
+    window.addEventListener('DOMContentLoaded', loadDynamicAvatars);
+  </script>
+
+</body>
+</html>
